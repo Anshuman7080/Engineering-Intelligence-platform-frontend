@@ -144,7 +144,54 @@ export function ChatPanel({ onIngestClick }) {
 
       
       <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 md:px-8 space-y-6 scrollbar-thin">
-        {!hasMessages ? (
+
+      {loadingActiveConversation ? (
+
+    <div className="max-w-3xl mx-auto space-y-6 animate-in fade-in duration-300">
+
+      <div className="flex items-center justify-center py-6">
+        <div className="flex items-center gap-3 text-purple-400">
+          <Terminal size={20} className="animate-spin" />
+          <span className="text-sm">Loading conversation...</span>
+        </div>
+      </div>
+
+      {[1, 2, 3, 4].map((item) => (
+        <div
+          key={item}
+          className={`flex gap-4 ${
+            item % 2 === 0 ? "justify-end" : "justify-start"
+          }`}
+        >
+          {item % 2 !== 0 && (
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-600 shrink-0 animate-pulse" />
+          )}
+
+          <div
+            className={`rounded-xl border ${
+              item % 2 === 0
+                ? "bg-[#181b28] border-purple-500/10 w-[60%]"
+                : "bg-[#0f111a] border-[#1f2232] w-[75%]"
+            } p-4 animate-pulse`}
+          >
+            <div className="h-3 bg-gray-700 rounded w-20 mb-4"></div>
+
+            <div className="space-y-2">
+              <div className="h-3 bg-gray-700 rounded w-full"></div>
+              <div className="h-3 bg-gray-700 rounded w-5/6"></div>
+              <div className="h-3 bg-gray-700 rounded w-3/4"></div>
+            </div>
+          </div>
+
+          {item % 2 === 0 && (
+            <div className="w-8 h-8 rounded-lg bg-purple-600 shrink-0 animate-pulse" />
+          )}
+        </div>
+      ))}
+
+    </div>
+
+  ) :!hasMessages ? (
         
         <div className="max-w-2xl mx-auto h-full flex flex-col justify-center py-12 space-y-8 animate-in fade-in duration-300">
             <div className="text-center space-y-3">
@@ -161,9 +208,7 @@ export function ChatPanel({ onIngestClick }) {
 
            
           </div>
-        ) : (
-         
-          <div className="max-w-3xl mx-auto space-y-6">
+        ):( <div className="max-w-3xl mx-auto space-y-6">
             {activeConversation.messages.map((message, idx) => {
               const isUser = message.role === "user";
               return (
@@ -221,8 +266,7 @@ export function ChatPanel({ onIngestClick }) {
             )}
 
             <div ref={messagesEndRef} />
-          </div>
-        )}
+          </div>)}
       </div>
 
       {/* Sticky Bottom Input Box */}
